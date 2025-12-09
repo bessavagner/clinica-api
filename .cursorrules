@@ -1,0 +1,15 @@
+# Cursor Rules - AI Document Generation
+
+This project uses structured rules for AI document generation. See the main rules file:
+
+**Main Rules File**: `.cursor/rules.mdc`
+
+This file references specialized rule files in `.cursor/rules/`:
+- `.cursor/rules/plans.mdc` - Development plan generation
+- `.cursor/rules/reports.mdc` - Report generation  
+- `.cursor/rules/summaries.mdc` - Summary generation
+- `.cursor/rules/issues.mdc` - GitHub issue generation
+- `.cursor/rules/general.mdc` - General conventions
+- `.cursor/rules/git-workflow.md` - Git commit conventions and workflow
+
+For complete instructions, always refer to `.cursor/rules.mdc` and the specific rule files.

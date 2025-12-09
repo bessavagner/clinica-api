@@ -1,0 +1,224 @@
+# Git Workflow and Commit Conventions
+
+## Commit Message Format
+
+**Use Conventional Commits format (short, no emojis):**
+
+- Format: `<type>: <description>`
+- Keep descriptions concise and clear
+- No emojis in commit messages
+- Use present tense ("add" not "added")
+- Always follow this template: `<type>: <what the commit does><how it does it>`
+
+### Commit Types
+
+- `feat:` - New feature
+- `fix:` - Bug fix
+- `docs:` - Documentation changes
+- `style:` - Code style changes (formatting, etc.)
+- `refactor:` - Code refactoring
+- `test:` - Adding or updating tests
+- `chore:` - Maintenance tasks (dependencies, config, etc.)
+- `perf:` - Performance improvements
+- `ci:` - CI/CD changes
+
+### Examples
+
+```
+feat: add transaction import from CSV, this automates bulk operations
+fix: remove validation warnings in user service, this was flooding terminal
+docs: update API endpoint documentation, it was missing query parameters
+refactor: simplify authentication middleware, it was becoming harder to maintain
+test: add unit tests for transaction service, it had no coverage
+chore: update dependencies to latest versions
+perf: optimize database queries with composite indexes
+```
+
+### ❌ Wrong Examples
+
+```
+❌ feat: Added transaction import 🎉
+❌ fix: fixed warnings
+❌ git commit -m "updates"
+❌ feat: add import and fix bugs and update docs
+```
+
+### ✅ Correct Examples
+
+```
+✅ feat: add transaction import from CSV, this automates bulk operations
+✅ fix: remove validation warnings in user service, this was flooding terminal
+✅ docs: update API endpoint documentation, it was missing query parameters
+✅ refactor: simplify authentication middleware, it was becoming harder to maintain
+```
+
+## When to Commit
+
+**Commit only after validation passes:**
+
+1. Run `pnpm validate` (or equivalent checks)
+2. Ensure all tests pass
+3. Ensure ESLint passes
+4. Ensure TypeScript typecheck passes
+5. Ensure Prettier formatting is correct
+6. Then commit
+
+**Never commit:**
+
+- ❌ With failing tests
+- ❌ With linting errors
+- ❌ With TypeScript errors
+- ❌ Without running validation
+
+## What to Include/Exclude
+
+### ✅ Always Do
+
+- **Group related files**: Add files that belong to the same feature/fix together
+- **Be specific**: Use `git add <file1> <file2> <file3>` for related changes
+- **Ask before adding .md files**: Always ask user before staging markdown files
+- **Review changes**: Use `git status` and `git diff` before committing
+
+### ❌ Never Do
+
+- ❌ `git add -A` or `git add .` (too broad, includes unintended files)
+- ❌ Commit unrelated changes together
+- ❌ Commit without reviewing what's being added
+- ❌ Commit .md files without asking user first
+- ❌ Commit generated files (node_modules, dist, etc.)
+- ❌ Commit sensitive files (.env, secrets, etc.)
+
+### File Grouping Examples
+
+**✅ Good - Related files grouped:**
+
+```bash
+# Feature: Add transaction search
+git add src/services/transaction.service.ts
+git add src/api/routes/transactions.routes.ts
+git add tests/services/transaction.service.test.ts
+git commit -m "feat: add transaction search functionality, users can now filter by date range"
+```
+
+**❌ Bad - Unrelated files together:**
+
+```bash
+# Don't do this
+git add src/services/transaction.service.ts
+git add src/api/routes/auth.routes.ts
+git add tests/mastra/tools/category.tool.test.ts
+git commit -m "feat: various updates"
+```
+
+**✅ Good - Single feature, multiple related files:**
+
+```bash
+# Feature: Database optimization
+git add src/lib/prisma.ts
+git add prisma/schema.prisma
+git add src/services/transaction.service.ts
+git commit -m "feat: add database connection pooling, it was missing for production"
+```
+
+## Branch Naming Conventions
+
+**Format:** `<type>/<descriptive-name>`
+
+### Branch Types
+
+- `feat/` - Feature branches
+- `fix/` - Bug fix branches
+- `docs/` - Documentation branches
+- `refactor/` - Refactoring branches
+- `test/` - Test-related branches
+- `chore/` - Maintenance branches
+
+### Examples
+
+```
+feat/transaction-search-functionality
+feat/csv-import-export
+fix/transaction-duplicate-prevention
+fix/authentication-token-refresh
+docs/api-documentation-update
+refactor/service-layer-cleanup
+test/add-transaction-service-tests
+chore/update-dependencies
+```
+
+### Branch Naming Rules
+
+- Use kebab-case (lowercase with hyphens)
+- Be descriptive but concise
+- Match the commit message when possible
+- No emojis or special characters
+
+## Pre-Commit Checklist
+
+Before committing, verify:
+
+1. ✅ `pnpm validate` passes (or equivalent)
+2. ✅ Tests pass (`pnpm test`)
+3. ✅ Linting passes (`pnpm lint`)
+4. ✅ Type checking passes (`pnpm typecheck`)
+5. ✅ Formatting is correct (`pnpm format:check`)
+6. ✅ Only related files are staged
+7. ✅ No sensitive files (.env, secrets) are staged
+8. ✅ No generated files (dist, node_modules) are staged
+9. ✅ Commit message follows convention
+10. ✅ Changes are reviewed (`git diff --staged`)
+
+## Workflow Example
+
+```bash
+# 1. Make changes
+# ... edit files ...
+
+# 2. Check status
+git status
+
+# 3. Review changes
+git diff
+
+# 4. Stage related files only
+git add src/services/transaction.service.ts
+git add src/api/routes/transactions.routes.ts
+
+# 5. Run validation
+pnpm validate
+
+# 6. If validation passes, commit
+git commit -m "feat: add transaction search by date range, users requested filtering"
+
+# 7. Push to branch
+git push origin feat/transaction-search-functionality
+```
+
+## Markdown Files (.md)
+
+**Special handling for markdown files:**
+
+- **Always ask user** before staging `.md` files
+- Markdown files in `docs/.ai/` follow specific numbering conventions
+- Documentation changes should be intentional, not accidental
+- Review markdown changes carefully before committing
+
+**Example:**
+
+```
+# Before staging docs/.ai/plans/006_new_plan.md
+# Ask: "Should I include docs/.ai/plans/006_new_plan.md in this commit?"
+```
+
+## Verification Steps
+
+1. Check commit message follows convention (`<type>: <description>`)
+2. Verify only related files are staged
+3. Verify validation passes before committing
+4. Verify branch name follows convention
+5. Verify no sensitive files are staged
+6. Verify markdown files were approved by user
+
+---
+
+_These conventions ensure consistent, readable git history and prevent accidental commits._

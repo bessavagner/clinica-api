@@ -1,0 +1,124 @@
+# General Rules for AI Document Generation
+
+## Document Generation Overview
+
+The project uses structured AI-generated documents stored in `docs/.ai/`. Each document type has specific instructions and naming conventions:
+
+- **Plans**: `docs/.ai/plans/[NNN]_plan_*.md`
+- **Reports**: `docs/.ai/reports/[NNN]_report_*.md`
+- **Summaries**: `docs/.ai/summaries/[NNN]_summary_*.md`
+- **Issues**: `docs/.ai/issues/[NNN]_issue_*.md`
+
+**Always reference the full instruction files**:
+- Plans: `docs/.ai/PLAN_GENERATION_INSTRUCTIONS.md`
+- Reports: `docs/.ai/REPORT_GENERATION_INSTRUCTIONS.md`
+- Summaries: `docs/.ai/SUMMARY_GENERATION_INSTRUCTIONS.md`
+- Issues: `docs/.ai/ISSUE_GENERATION_INSTRUCTIONS.md`
+
+## File Naming Convention
+
+- **Format**: `[NNN]_[type]_[descriptive_name].md`
+- **Index**: Always check existing files and increment the highest index
+- **Naming**: Use lowercase with underscores, be descriptive but concise
+- **Examples**:
+  - `001_plan_jwt_authentication.md`
+  - `002_report_analysis_security.md`
+  - `003_summary_code_sprint_retro.md`
+  - `004_issue_bug_login_error.md`
+
+## Directory Structure
+
+- **Plans**: `docs/.ai/plans/` (create if doesn't exist)
+- **Reports**: `docs/.ai/reports/` (create if doesn't exist)
+- **Summaries**: `docs/.ai/summaries/` (create if doesn't exist)
+- **Issues**: `docs/.ai/issues/` (create if doesn't exist)
+
+## Index Management
+
+**Always**:
+1. List the directory before creating a new file
+2. Find the highest `[NNN]` value
+3. Increment by 1 for the new file
+4. Handle edge cases (empty directory = start at 001)
+
+**Example code pattern**:
+```python
+# Pseudocode for index management
+existing_files = list_directory("docs/.ai/[type]/")
+if existing_files:
+    highest_index = max([extract_index(f) for f in existing_files])
+    new_index = f"{highest_index + 1:03d}"
+else:
+    new_index = "001"
+```
+
+## Instruction File Reference
+
+**Always read the full instruction file** before generating any document:
+- Plans → `docs/.ai/PLAN_GENERATION_INSTRUCTIONS.md`
+- Reports → `docs/.ai/REPORT_GENERATION_INSTRUCTIONS.md`
+- Summaries → `docs/.ai/SUMMARY_GENERATION_INSTRUCTIONS.md`
+- Issues → `docs/.ai/ISSUE_GENERATION_INSTRUCTIONS.md`
+
+These files contain:
+- Detailed structure templates
+- Content requirements
+- Formatting guidelines
+- Examples and best practices
+
+## Quality Checklist
+
+Before saving any document, verify:
+
+- [ ] Correct file path and naming convention
+- [ ] Index is incremented correctly
+- [ ] Instruction file was read and followed
+- [ ] All required sections are present
+- [ ] Code references use file:line format
+- [ ] Content is actionable and clear
+- [ ] Formatting follows markdown best practices
+
+## Decision Tree
+
+Use this decision tree to determine which document type to generate:
+
+```
+User Request
+│
+├─ Implementation/Task Breakdown?
+│  └─→ Generate PLAN
+│
+├─ Analysis/Investigation/Research?
+│  └─→ Generate REPORT
+│
+├─ Condense/Extract Key Points?
+│  └─→ Generate SUMMARY
+│
+├─ Bug/Feature/Enhancement/Documentation?
+│  └─→ Generate ISSUE
+│
+└─ Multiple Types Needed?
+   └─→ Generate multiple documents (e.g., REPORT + PLAN)
+```
+
+## Important Notes
+
+1. **Always read instruction files first** - They contain detailed templates and requirements
+2. **Check existing files** - Never overwrite, always increment index
+3. **Create directories if needed** - Don't fail if `docs/.ai/[type]/` doesn't exist
+4. **Follow naming conventions** - Consistent naming helps with organization
+5. **Include code references** - Use `file:line` format for all code mentions
+6. **Be specific** - Include file paths, function names, error messages
+7. **Use markdown** - Follow GitHub Flavored Markdown for formatting
+8. **Link related documents** - Reference related plans, reports, issues when relevant
+
+## Quick Reference
+
+| Document Type | Instruction File | Directory | Naming Pattern |
+|--------------|----------------|-----------|---------------|
+| Plan | `PLAN_GENERATION_INSTRUCTIONS.md` | `docs/.ai/plans/` | `[NNN]_plan_*.md` |
+| Report | `REPORT_GENERATION_INSTRUCTIONS.md` | `docs/.ai/reports/` | `[NNN]_report_*.md` |
+| Summary | `SUMMARY_GENERATION_INSTRUCTIONS.md` | `docs/.ai/summaries/` | `[NNN]_summary_*.md` |
+| Issue | `ISSUE_GENERATION_INSTRUCTIONS.md` | `docs/.ai/issues/` | `[NNN]_issue_*.md` |
+
+**Remember**: Always read the instruction file before generating any document type!

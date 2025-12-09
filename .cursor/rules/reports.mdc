@@ -1,0 +1,59 @@
+# Report Generation Rules
+
+## When to Generate Reports
+
+### Triggers
+
+Generate a report when the user:
+
+1. **Requests analysis**:
+   - "Analyze the codebase for security issues"
+   - "Review the authentication module"
+   - "Audit the database queries for performance"
+
+2. **Asks for progress review**:
+   - "What was accomplished this sprint?"
+   - "Summarize the work done on the authentication feature"
+   - "Report on the status of EPIC 5"
+
+3. **Needs incident investigation**:
+   - "Investigate why the API is returning 500 errors"
+   - "Analyze the database connection failures"
+   - "Report on the authentication bug"
+
+4. **Requests research**:
+   - "Evaluate Redis vs Memcached for caching"
+   - "Research authentication libraries for FastAPI"
+   - "Compare SQLModel vs SQLAlchemy patterns"
+
+## Process
+
+1. **Read the instruction file**: Always read `docs/.ai/REPORT_GENERATION_INSTRUCTIONS.md` first
+2. **Identify report type**: Analysis, Progress, Incident, Research, or Refactoring
+3. **Check existing reports**: List `docs/.ai/reports/` to find the highest index `[NNN]`
+4. **Increment index**: Use `[NNN+1]` for the new report file
+5. **Gather evidence**: Read code files, check git history, gather metrics
+6. **Follow the template**: Use the structure defined in REPORT_GENERATION_INSTRUCTIONS.md
+7. **Save location**: Always save to `docs/.ai/reports/[NNN]_report_[type]_[topic].md`
+
+## Example
+
+```
+User: "Analyze the authentication module for security issues"
+
+Agent should:
+1. Read docs/.ai/REPORT_GENERATION_INSTRUCTIONS.md
+2. Identify as "Analysis Report" (security audit)
+3. Check docs/.ai/reports/ for highest index (e.g., 003)
+4. Read relevant auth files (app/core/auth.py, app/models/user.py, etc.)
+5. Analyze for security vulnerabilities
+6. Create docs/.ai/reports/004_report_analysis_auth_security.md
+7. Include: Executive summary, findings (Critical/High/Medium/Low), 
+   code references, recommendations, evidence
+```
+
+## Reference
+
+- **Instruction File**: `docs/.ai/REPORT_GENERATION_INSTRUCTIONS.md`
+- **Directory**: `docs/.ai/reports/`
+- **Naming Pattern**: `[NNN]_report_*.md`

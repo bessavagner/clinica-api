@@ -1,0 +1,61 @@
+# Summary Generation Rules
+
+## When to Generate Summaries
+
+### Triggers
+
+Generate a summary when the user:
+
+1. **Requests code change summary**:
+   - "Summarize the changes in this PR"
+   - "What changed in the last 5 commits?"
+   - "Summarize the refactoring work"
+
+2. **Needs documentation condensed**:
+   - "Summarize this long documentation file"
+   - "Create a summary of the API endpoints"
+   - "Condense the backlog into key points"
+
+3. **Asks for meeting/discussion summary**:
+   - "Summarize this discussion thread"
+   - "What were the key decisions from the meeting?"
+   - "Extract action items from this conversation"
+
+4. **Wants report condensed**:
+   - "Create an executive summary of this analysis report"
+   - "Summarize the key findings from the security audit"
+
+5. **Needs changelog/release notes**:
+   - "Generate release notes for version 1.0"
+   - "Create a changelog from recent commits"
+
+## Process
+
+1. **Read the instruction file**: Always read `docs/.ai/SUMMARY_GENERATION_INSTRUCTIONS.md` first
+2. **Identify summary type**: Code, Documentation, Meeting, Report, or Change Log
+3. **Check existing summaries**: List `docs/.ai/summaries/` to find the highest index `[NNN]`
+4. **Increment index**: Use `[NNN+1]` for the new summary file
+5. **Extract key information**: Focus on what changed, why, impact, next steps
+6. **Follow the template**: Use the structure defined in SUMMARY_GENERATION_INSTRUCTIONS.md
+7. **Save location**: Always save to `docs/.ai/summaries/[NNN]_summary_[type]_[topic].md`
+
+## Example
+
+```
+User: "Summarize the changes in the authentication PR"
+
+Agent should:
+1. Read docs/.ai/SUMMARY_GENERATION_INSTRUCTIONS.md
+2. Identify as "Code Summary" (PR changes)
+3. Check docs/.ai/summaries/ for highest index (e.g., 010)
+4. Read PR diff or commit history
+5. Extract: files changed, logic modifications, breaking changes
+6. Create docs/.ai/summaries/011_summary_code_auth_pr.md
+7. Include: What changed, why it changed, impact, affected areas
+```
+
+## Reference
+
+- **Instruction File**: `docs/.ai/SUMMARY_GENERATION_INSTRUCTIONS.md`
+- **Directory**: `docs/.ai/summaries/`
+- **Naming Pattern**: `[NNN]_summary_*.md`

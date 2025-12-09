@@ -1,0 +1,56 @@
+# Cursor Rules for AI Document Generation
+
+This file provides instructions for the Cursor IDE agent on when and how to generate development plans, reports, summaries, and GitHub issues following the project's structured documentation standards.
+
+## Rule Files Reference
+
+This main rules file references the following specialized rule files in `.cursor/rules/`:
+
+- **Plans**: See `.cursor/rules/plans.mdc` for development plan generation rules
+- **Reports**: See `.cursor/rules/reports.mdc` for report generation rules
+- **Summaries**: See `.cursor/rules/summaries.mdc` for summary generation rules
+- **Issues**: See `.cursor/rules/issues.mdc` for GitHub issue generation rules
+- **General**: See `.cursor/rules/general.mdc` for general conventions and quality standards
+- **Git Workflow**: See `.cursor/rules/git-workflow.md` for git commit conventions and workflow
+
+## Quick Decision Guide
+
+When the user requests document generation, use this guide:
+
+1. **Implementation/Task Breakdown?** → See `.cursor/rules/plans.mdc`
+2. **Analysis/Investigation/Research?** → See `.cursor/rules/reports.mdc`
+3. **Condense/Extract Key Points?** → See `.cursor/rules/summaries.mdc`
+4. **Bug/Feature/Enhancement/Documentation?** → See `.cursor/rules/issues.mdc`
+
+Always refer to `.cursor/rules/general.mdc` for:
+- File naming conventions
+- Index management
+- Quality checklist
+- Directory structure
+
+## Document Locations
+
+All AI-generated documents are stored in `docs/.ai/`:
+
+- Plans: `docs/.ai/plans/[NNN]_plan_*.md`
+- Reports: `docs/.ai/reports/[NNN]_report_*.md`
+- Summaries: `docs/.ai/summaries/[NNN]_summary_*.md`
+- Issues: `docs/.ai/issues/[NNN]_issue_*.md`
+
+## Instruction Files
+
+Before generating any document, always read the corresponding instruction file:
+
+- Plans: `docs/.ai/PLAN_GENERATION_INSTRUCTIONS.md`
+- Reports: `docs/.ai/REPORT_GENERATION_INSTRUCTIONS.md`
+- Summaries: `docs/.ai/SUMMARY_GENERATION_INSTRUCTIONS.md`
+- Issues: `docs/.ai/ISSUE_GENERATION_INSTRUCTIONS.md`
+
+## Workflow
+
+1. **Identify document type** using the decision guide above
+2. **Read the specific rule file** from `.cursor/rules/`
+3. **Read the instruction file** from `docs/.ai/`
+4. **Check existing files** for index management
+5. **Generate document** following the template
+6. **Verify quality** using the checklist in `.cursor/rules/general.mdc`

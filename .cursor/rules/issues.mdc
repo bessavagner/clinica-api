@@ -1,0 +1,69 @@
+# GitHub Issue Generation Rules
+
+## When to Generate GitHub Issues
+
+### Triggers
+
+Generate a GitHub issue when the user:
+
+1. **Reports a bug**:
+   - "The login endpoint returns 500 errors"
+   - "There's a bug in the appointment conflict detection"
+   - "Users can't create appointments on weekends"
+
+2. **Requests a feature**:
+   - "Add pagination to all list endpoints"
+   - "Implement email notifications for appointments"
+   - "Create an admin dashboard"
+
+3. **Identifies an enhancement**:
+   - "Improve error messages in the API"
+   - "Add request validation for appointment creation"
+   - "Optimize database queries"
+
+4. **Finds documentation gaps**:
+   - "The API documentation is missing endpoint examples"
+   - "Add setup instructions for Windows users"
+   - "Document the authentication flow"
+
+5. **Identifies security concerns**:
+   - "Password hashing should use bcrypt"
+   - "API keys are exposed in error messages"
+   - "SQL injection vulnerability in search endpoint"
+
+6. **Needs refactoring**:
+   - "Extract database logic into a service layer"
+   - "Reduce code duplication in API endpoints"
+   - "Improve type hints throughout the codebase"
+
+## Process
+
+1. **Read the instruction file**: Always read `docs/.ai/ISSUE_GENERATION_INSTRUCTIONS.md` first
+2. **Identify issue type**: Bug, Feature, Enhancement, Documentation, Security, Refactoring, etc.
+3. **Check existing issues**: List `docs/.ai/issues/` to find the highest index `[NNN]`
+4. **Increment index**: Use `[NNN+1]` for the new issue file
+5. **Gather context**: Read relevant code files, check error logs, understand the problem
+6. **Follow the template**: Use the structure defined in ISSUE_GENERATION_INSTRUCTIONS.md
+7. **Save location**: Always save to `docs/.ai/issues/[NNN]_issue_[type]_[topic].md`
+8. **Note**: These are drafts; actual GitHub issues are created via GitHub API or web interface
+
+## Example
+
+```
+User: "Create an issue for the appointment conflict bug"
+
+Agent should:
+1. Read docs/.ai/ISSUE_GENERATION_INSTRUCTIONS.md
+2. Identify as "Bug Report"
+3. Check docs/.ai/issues/ for highest index (e.g., 015)
+4. Read app/services/agendamento_service.py to understand the bug
+5. Create docs/.ai/issues/016_issue_bug_appointment_conflict.md
+6. Include: Title, description, steps to reproduce, expected vs actual,
+   environment, code references, severity, labels
+```
+
+## Reference
+
+- **Instruction File**: `docs/.ai/ISSUE_GENERATION_INSTRUCTIONS.md`
+- **Directory**: `docs/.ai/issues/`
+- **Naming Pattern**: `[NNN]_issue_*.md`

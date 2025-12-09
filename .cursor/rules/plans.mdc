@@ -1,0 +1,56 @@
+# Development Plan Generation Rules
+
+## When to Generate Development Plans
+
+### Triggers
+
+Generate a development plan when the user:
+
+1. **Requests implementation of a feature or fix**:
+   - "Create a plan to implement user authentication"
+   - "Plan the refactoring of the database layer"
+   - "Generate a plan to fix the race condition bug"
+
+2. **References a report or analysis**:
+   - "@REPORT.md - create plan to address the issues"
+   - "Based on this analysis, create an implementation plan"
+
+3. **Provides complex multi-step instructions**:
+   - "Add pagination, filtering, and sorting to all list endpoints"
+   - "Implement JWT auth with role-based access control"
+
+4. **Asks for task breakdown**:
+   - "Break down this epic into tasks"
+   - "Create a step-by-step plan for this feature"
+
+## Process
+
+1. **Read the instruction file**: Always read `docs/.ai/PLAN_GENERATION_INSTRUCTIONS.md` first
+2. **Check existing plans**: List `docs/.ai/plans/` to find the highest index `[NNN]`
+3. **Increment index**: Use `[NNN+1]` for the new plan file
+4. **Follow the template**: Use the structure defined in PLAN_GENERATION_INSTRUCTIONS.md
+5. **Save location**: Always save to `docs/.ai/plans/[NNN]_plan_[descriptive_name].md`
+
+## Example
+
+```
+User: "Create a plan to implement JWT authentication"
+
+Agent should:
+1. Read docs/.ai/PLAN_GENERATION_INSTRUCTIONS.md
+2. Check docs/.ai/plans/ for highest index (e.g., 005)
+3. Create docs/.ai/plans/006_plan_jwt_authentication.md
+4. Follow the plan structure template with:
+   - Agent identity
+   - Execution rules
+   - Phases with tasks
+   - Code patterns
+   - Testing strategy
+   - Verification steps
+```
+
+## Reference
+
+- **Instruction File**: `docs/.ai/PLAN_GENERATION_INSTRUCTIONS.md`
+- **Directory**: `docs/.ai/plans/`
+- **Naming Pattern**: `[NNN]_plan_*.md`
