@@ -57,7 +57,7 @@ from app.models.medico import Medico
 class StatusAgendamento(str, Enum):
     """
     Appointment status enumeration.
-    
+
     Using str, Enum allows the values to be stored as strings in the database
     while providing type safety and validation in Python code.
     """
@@ -70,7 +70,7 @@ class StatusAgendamento(str, Enum):
 class AgendamentoBase(SQLModel):
     """
     Base schema for Agendamento (Appointment).
-    
+
     Contains fields for creating and updating an appointment.
     The data_hora field is indexed for efficient querying by date/time.
     """
@@ -92,9 +92,9 @@ class AgendamentoBase(SQLModel):
 class Agendamento(AgendamentoBase, table=True):
     """
     Agendamento (Appointment) database model.
-    
+
     Represents the relationship between a patient and a doctor at a specific time.
-    
+
     Relationships:
     - paciente: The patient for this appointment
     - medico: The doctor for this appointment
@@ -120,7 +120,7 @@ class Agendamento(AgendamentoBase, table=True):
         back_populates="agendamentos",
         sa_relationship_kwargs={"lazy": "selectin"},
     )
-    
+
     # Relationship: many appointments belong to one doctor
     medico: Optional[Medico] = Relationship(
         back_populates="agendamentos",
@@ -166,4 +166,3 @@ class Agendamento(AgendamentoBase, table=True):
 - [SQLModel Foreign Keys](https://sqlmodel.tiangolo.com/tutorial/relationships/)
 - [SQLModel Indexes](https://sqlmodel.tiangolo.com/tutorial/indexes/)
 - [Python Enums](https://docs.python.org/3/library/enum.html)
-

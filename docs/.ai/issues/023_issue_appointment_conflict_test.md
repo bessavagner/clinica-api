@@ -51,7 +51,7 @@ from app.core.constants import API_V1_PREFIX
 def test_conflito_agendamento(client):
     """
     Test that appointment conflicts are detected and prevented.
-    
+
     Steps:
     1. Create a specialty, doctor, and patient
     2. Create an appointment for a specific time
@@ -62,7 +62,7 @@ def test_conflito_agendamento(client):
     especialidade_data = {"nome": "Cardiologia"}
     resp_esp = client.post(f"{API_V1_PREFIX}/especialidades/", json=especialidade_data)
     especialidade_id = resp_esp.json()["id"]
-    
+
     # Create doctor
     medico_data = {
         "nome": "Dr. João Silva",
@@ -71,12 +71,12 @@ def test_conflito_agendamento(client):
     }
     resp_med = client.post(f"{API_V1_PREFIX}/medicos/", json=medico_data)
     medico_id = resp_med.json()["id"]
-    
+
     # Create patient
     paciente_data = {"nome": "Maria Santos"}
     resp_pac = client.post(f"{API_V1_PREFIX}/pacientes/", json=paciente_data)
     paciente_id = resp_pac.json()["id"]
-    
+
     # Create first appointment
     agendamento_data = {
         "data_hora": "2025-01-01T10:00:00",
@@ -85,7 +85,7 @@ def test_conflito_agendamento(client):
     }
     resp1 = client.post(f"{API_V1_PREFIX}/agendamentos/", json=agendamento_data)
     assert resp1.status_code == 201
-    
+
     # Try to create conflicting appointment
     resp2 = client.post(f"{API_V1_PREFIX}/agendamentos/", json=agendamento_data)
     assert resp2.status_code in [400, 422]  # Bad Request or Unprocessable Entity
@@ -120,4 +120,3 @@ def test_conflito_agendamento(client):
 - [Pytest Documentation](https://docs.pytest.org/)
 - [FastAPI Testing](https://fastapi.tiangolo.com/tutorial/testing/)
 - [Testing Business Logic](https://fastapi.tiangolo.com/tutorial/testing/)
-

@@ -139,4 +139,3 @@ Exclude unnecessary files from Docker build context.
 - [Docker Compose Documentation](https://docs.docker.com/compose/)
 - [FastAPI Deployment](https://fastapi.tiangolo.com/deployment/)
 - [uv Docker Integration](https://docs.astral.sh/uv/)
-

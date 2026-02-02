@@ -6,7 +6,7 @@ This project uses structured rules for AI document generation. See the main rule
 
 This file references specialized rule files in `.cursor/rules/`:
 - `.cursor/rules/plans.mdc` - Development plan generation
-- `.cursor/rules/reports.mdc` - Report generation  
+- `.cursor/rules/reports.mdc` - Report generation
 - `.cursor/rules/summaries.mdc` - Summary generation
 - `.cursor/rules/issues.mdc` - GitHub issue generation
 - `.cursor/rules/general.mdc` - General conventions

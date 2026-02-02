@@ -168,4 +168,3 @@ touch tests/db/__init__.py
 - [FastAPI Project Structure](https://fastapi.tiangolo.com/tutorial/bigger-applications/)
 - [SQLModel Project Structure](https://sqlmodel.tiangolo.com/tutorial/)
 - [Python Package Structure](https://docs.python.org/3/tutorial/modules.html#packages)
-

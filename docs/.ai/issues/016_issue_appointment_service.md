@@ -52,15 +52,15 @@ from app.models.agendamento import Agendamento, AgendamentoBase, StatusAgendamen
 class AgendamentoService:
     """
     Service class for appointment business logic.
-    
+
     Encapsulates appointment-related operations and business rules.
     Separates business logic from API route handlers for better testability.
     """
-    
+
     def __init__(self, session: Session) -> None:
         """
         Initialize service with a database session.
-        
+
         Args:
             session: SQLModel database session for executing queries
         """
@@ -71,15 +71,15 @@ class AgendamentoService:
     ) -> bool:
         """
         Check if there's a scheduling conflict for a doctor at a given time.
-        
+
         A conflict exists if:
         - There's an appointment for the same doctor at the same time
         - The appointment is not cancelled
-        
+
         Args:
             medico_id: ID of the doctor to check
             data_hora: Date and time to check for conflicts
-            
+
         Returns:
             True if a conflict exists, False otherwise
         """
@@ -100,19 +100,19 @@ class AgendamentoService:
     ) -> Agendamento:
         """
         Create a new appointment with conflict validation.
-        
+
         Business rules:
         - Cannot create appointment if doctor already has one at the same time
         - Automatically sets status to AGENDADO if not specified
-        
+
         Args:
             agendamento: Appointment data (date, time, status, observations)
             paciente_id: ID of the patient
             medico_id: ID of the doctor
-            
+
         Returns:
             Created Agendamento object with database-generated ID
-            
+
         Raises:
             ValueError: If there's a scheduling conflict
         """
@@ -128,12 +128,12 @@ class AgendamentoService:
             paciente_id=paciente_id,
             medico_id=medico_id,
         )
-        
+
         # Add to session and commit
         self.session.add(novo)
         self.session.commit()
         self.session.refresh(novo)  # Refresh to get database-generated fields
-        
+
         return novo
 ```
 
@@ -171,4 +171,3 @@ class AgendamentoService:
 - [FastAPI Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/)
 - [SQLModel Queries](https://sqlmodel.tiangolo.com/tutorial/select/)
 - [Service Layer Pattern](https://fastapi.tiangolo.com/tutorial/dependencies/)
-

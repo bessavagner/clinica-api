@@ -109,4 +109,3 @@ Update all list endpoints to:
 - [FastAPI Query Parameters](https://fastapi.tiangolo.com/tutorial/query-params/)
 - [FastAPI Pagination](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/)
 - [REST API Pagination Best Practices](https://www.moesif.com/blog/technical/api-design/REST-API-Design-Filtering-Sorting-and-Pagination/)
-

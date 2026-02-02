@@ -56,7 +56,7 @@ if TYPE_CHECKING:
 class PacienteBase(SQLModel):
     """
     Base schema for Paciente (Patient).
-    
+
     Contains fields for creating and updating a patient.
     All fields except nome are optional to allow partial registration.
     """
@@ -79,7 +79,7 @@ class PacienteBase(SQLModel):
 class Paciente(PacienteBase, table=True):
     """
     Paciente (Patient) database model.
-    
+
     Relationships:
     - agendamentos: List of appointments for this patient
     """
@@ -126,4 +126,3 @@ class Paciente(PacienteBase, table=True):
 - [SQLModel Relationships](https://sqlmodel.tiangolo.com/tutorial/relationship-attributes/)
 - [SQLModel Fields](https://sqlmodel.tiangolo.com/tutorial/fields/)
 - [SQLModel Date Fields](https://sqlmodel.tiangolo.com/tutorial/fields/)
-

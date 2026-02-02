@@ -81,7 +81,7 @@ target_metadata = SQLModel.metadata
 def run_migrations_online() -> None:
     """
     Run migrations in 'online' mode.
-    
+
     Creates an Engine and associates a connection with the context.
     """
     connectable = engine_from_config(
@@ -143,4 +143,3 @@ config.set_main_option("sqlalchemy.url", settings.database_url)
 - [Alembic Tutorial](https://alembic.sqlalchemy.org/en/latest/tutorial.html)
 - [Alembic with SQLModel](https://sqlmodel.tiangolo.com/tutorial/alembic/)
 - [Alembic Environment Configuration](https://alembic.sqlalchemy.org/en/latest/tutorial.html#editing-the-ini-file)
-

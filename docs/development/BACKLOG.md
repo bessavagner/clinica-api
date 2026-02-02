@@ -394,24 +394,24 @@ from functools import lru_cache
 
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
-    
+
     # Database configuration
     database_url: str
-    
+
     # API configuration
     api_title: str = "Clinic API"
     api_version: str = "0.1.0"
     api_prefix: str = "/api"
     api_v1_prefix: str = "/api/v1"
-    
+
     # Server configuration
     host: str = "0.0.0.0"
     port: int = 8000
     debug: bool = False
-    
+
     # Health check endpoint
     health_check_path: str = "/health"
-    
+
     # Model configuration for Pydantic Settings
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -565,12 +565,12 @@ from app.db.engine import engine
 def get_session() -> Iterator[Session]:
     """
     Context manager that yields a database session.
-    
+
     Usage:
         with get_session() as session:
             # Use session for database operations
             result = session.exec(select(Model)).all()
-    
+
     The session is automatically closed when exiting the context.
     """
     with Session(engine) as session:
@@ -580,14 +580,14 @@ def get_session() -> Iterator[Session]:
 def get_db() -> Iterator[Session]:
     """
     FastAPI dependency function for database sessions.
-    
+
     This function can be used as a dependency in FastAPI route handlers:
-    
+
     @router.get("/items")
     def get_items(session: Session = Depends(get_db)):
         # Use session for database operations
         return session.exec(select(Item)).all()
-    
+
     FastAPI will automatically manage the session lifecycle.
     """
     with get_session() as session:
@@ -615,7 +615,7 @@ from sqlmodel import SQLModel, Field
 class TimestampedModel(SQLModel):
     """
     Base model with timestamp fields.
-    
+
     All models that need timestamps should inherit from this class.
     Provides created_at (automatically set on creation) and updated_at
     (manually updated when record changes).
@@ -653,7 +653,7 @@ if TYPE_CHECKING:
 class EspecialidadeBase(SQLModel):
     """
     Base schema for Especialidade (Specialty).
-    
+
     Contains fields that are common to both creation and reading.
     This is a Pydantic model (not a database table) used for validation.
     """
@@ -668,10 +668,10 @@ class EspecialidadeBase(SQLModel):
 class Especialidade(EspecialidadeBase, table=True):
     """
     Especialidade (Specialty) database model.
-    
+
     This is both a SQLModel table model and a Pydantic model.
     When table=True, SQLModel creates a database table for this model.
-    
+
     Relationships:
     - medicos: List of Medico objects that have this specialty
     """
@@ -710,7 +710,7 @@ if TYPE_CHECKING:
 class MedicoBase(SQLModel):
     """
     Base schema for Medico (Doctor).
-    
+
     Contains fields for creating and updating a doctor.
     CRM (Conselho Regional de Medicina) is unique per doctor.
     """
@@ -730,7 +730,7 @@ class MedicoBase(SQLModel):
 class Medico(MedicoBase, table=True):
     """
     Medico (Doctor) database model.
-    
+
     Relationships:
     - especialidade: The specialty this doctor belongs to
     - agendamentos: List of appointments for this doctor
@@ -751,7 +751,7 @@ class Medico(MedicoBase, table=True):
         back_populates="medicos",
         sa_relationship_kwargs={"lazy": "selectin"},
     )
-    
+
     # Relationship: one doctor can have many appointments
     agendamentos: List["Agendamento"] = Relationship(
         back_populates="medico",
@@ -780,7 +780,7 @@ if TYPE_CHECKING:
 class PacienteBase(SQLModel):
     """
     Base schema for Paciente (Patient).
-    
+
     Contains fields for creating and updating a patient.
     All fields except nome are optional to allow partial registration.
     """
@@ -803,7 +803,7 @@ class PacienteBase(SQLModel):
 class Paciente(PacienteBase, table=True):
     """
     Paciente (Patient) database model.
-    
+
     Relationships:
     - agendamentos: List of appointments for this patient
     """
@@ -841,7 +841,7 @@ from app.models.medico import Medico
 class StatusAgendamento(str, Enum):
     """
     Appointment status enumeration.
-    
+
     Using str, Enum allows the values to be stored as strings in the database
     while providing type safety and validation in Python code.
     """
@@ -854,7 +854,7 @@ class StatusAgendamento(str, Enum):
 class AgendamentoBase(SQLModel):
     """
     Base schema for Agendamento (Appointment).
-    
+
     Contains fields for creating and updating an appointment.
     The data_hora field is indexed for efficient querying by date/time.
     """
@@ -876,9 +876,9 @@ class AgendamentoBase(SQLModel):
 class Agendamento(AgendamentoBase, table=True):
     """
     Agendamento (Appointment) database model.
-    
+
     Represents the relationship between a patient and a doctor at a specific time.
-    
+
     Relationships:
     - paciente: The patient for this appointment
     - medico: The doctor for this appointment
@@ -904,7 +904,7 @@ class Agendamento(AgendamentoBase, table=True):
         back_populates="agendamentos",
         sa_relationship_kwargs={"lazy": "selectin"},
     )
-    
+
     # Relationship: many appointments belong to one doctor
     medico: Optional[Medico] = Relationship(
         back_populates="agendamentos",
@@ -929,7 +929,7 @@ from sqlmodel import SQLModel
 class PacienteCreate(SQLModel):
     """
     Schema for creating a new patient.
-    
+
     Used as the request body in POST /pacientes/ endpoint.
     All fields except nome are optional to allow flexible registration.
     """
@@ -947,7 +947,7 @@ class PacienteCreate(SQLModel):
 class PacienteUpdate(SQLModel):
     """
     Schema for updating an existing patient.
-    
+
     Used as the request body in PATCH /pacientes/{id} endpoint.
     All fields are optional - only provided fields will be updated.
     """
@@ -968,7 +968,7 @@ class PacienteUpdate(SQLModel):
 class PacienteRead(SQLModel):
     """
     Schema for reading patient data.
-    
+
     Used as the response model in GET endpoints.
     Includes the id field which is generated by the database.
     """
@@ -1033,7 +1033,7 @@ target_metadata = SQLModel.metadata
 def run_migrations_online() -> None:
     """
     Run migrations in 'online' mode.
-    
+
     Creates an Engine and associates a connection with the context.
     """
     connectable = engine_from_config(
@@ -1106,15 +1106,15 @@ from app.models.agendamento import Agendamento, AgendamentoBase, StatusAgendamen
 class AgendamentoService:
     """
     Service class for appointment business logic.
-    
+
     Encapsulates appointment-related operations and business rules.
     Separates business logic from API route handlers for better testability.
     """
-    
+
     def __init__(self, session: Session) -> None:
         """
         Initialize service with a database session.
-        
+
         Args:
             session: SQLModel database session for executing queries
         """
@@ -1125,15 +1125,15 @@ class AgendamentoService:
     ) -> bool:
         """
         Check if there's a scheduling conflict for a doctor at a given time.
-        
+
         A conflict exists if:
         - There's an appointment for the same doctor at the same time
         - The appointment is not cancelled
-        
+
         Args:
             medico_id: ID of the doctor to check
             data_hora: Date and time to check for conflicts
-            
+
         Returns:
             True if a conflict exists, False otherwise
         """
@@ -1154,19 +1154,19 @@ class AgendamentoService:
     ) -> Agendamento:
         """
         Create a new appointment with conflict validation.
-        
+
         Business rules:
         - Cannot create appointment if doctor already has one at the same time
         - Automatically sets status to AGENDADO if not specified
-        
+
         Args:
             agendamento: Appointment data (date, time, status, observations)
             paciente_id: ID of the patient
             medico_id: ID of the doctor
-            
+
         Returns:
             Created Agendamento object with database-generated ID
-            
+
         Raises:
             ValueError: If there's a scheduling conflict
         """
@@ -1182,12 +1182,12 @@ class AgendamentoService:
             paciente_id=paciente_id,
             medico_id=medico_id,
         )
-        
+
         # Add to session and commit
         self.session.add(novo)
         self.session.commit()
         self.session.refresh(novo)  # Refresh to get database-generated fields
-        
+
         return novo
 ```
 
@@ -1223,7 +1223,7 @@ router = APIRouter(
 def listar_especialidades(session: Session = Depends(get_db)):
     """
     List all medical specialties.
-    
+
     Returns:
         List of all specialties in the database
     """
@@ -1242,25 +1242,25 @@ def criar_especialidade(
 ):
     """
     Create a new medical specialty.
-    
+
     Args:
         payload: Specialty data (name)
         session: Database session (injected by FastAPI)
-        
+
     Returns:
         Created specialty with database-generated ID
-        
+
     Raises:
         HTTPException: If specialty with same name already exists
     """
     # Validate payload and create model instance
     espec = Especialidade.model_validate(payload)
-    
+
     # Add to database
     session.add(espec)
     session.commit()
     session.refresh(espec)
-    
+
     return espec
 ```
 
@@ -1332,17 +1332,17 @@ from app.db.session import get_db
 def engine_test():
     """
     Create a test database engine.
-    
+
     Uses SQLite in-memory database for fast test execution.
     Scope is 'session' so the engine is created once for all tests.
     """
     # Use SQLite in-memory database for testing
     # This is faster than PostgreSQL and doesn't require a running database server
     engine = create_engine("sqlite:///:memory:", echo=False)
-    
+
     # Create all tables from SQLModel metadata
     SQLModel.metadata.create_all(engine)
-    
+
     return engine
 
 
@@ -1350,7 +1350,7 @@ def engine_test():
 def session(engine_test):
     """
     Create a database session for each test.
-    
+
     Scope is 'function' so each test gets a fresh session.
     The session is automatically rolled back after each test.
     """
@@ -1364,7 +1364,7 @@ def session(engine_test):
 def client(session):
     """
     Create a FastAPI test client with database session override.
-    
+
     Overrides the get_db dependency to use the test session instead of
     the production database connection.
     """
@@ -1377,11 +1377,11 @@ def client(session):
 
     # Override the dependency
     app.dependency_overrides[get_db] = override_get_db
-    
+
     # Create test client
     with TestClient(app) as c:
         yield c
-    
+
     # Clean up: remove the override after the test
     app.dependency_overrides.clear()
 ```
@@ -1401,7 +1401,7 @@ from app.core.constants import HEALTH_CHECK_PATH
 def test_healthcheck(client):
     """
     Test the health check endpoint.
-    
+
     Verifies:
     - Endpoint returns 200 status code
     - Response contains expected status message
@@ -1426,7 +1426,7 @@ from app.core.constants import API_V1_PREFIX
 def test_criar_e_listar_paciente(client):
     """
     Test creating and listing a patient.
-    
+
     Steps:
     1. Create a new patient via POST
     2. Verify patient was created with correct data
@@ -1438,21 +1438,21 @@ def test_criar_e_listar_paciente(client):
         "nome": "Maria da Silva",
         "telefone": "85999999999",
     }
-    
+
     # Create patient
     resp = client.post(f"{API_V1_PREFIX}/pacientes/", json=payload)
     assert resp.status_code == 201  # Created
-    
+
     # Verify response data
     data = resp.json()
     assert data["id"] > 0  # ID should be generated
     assert data["nome"] == payload["nome"]
     assert data["telefone"] == payload["telefone"]
-    
+
     # List all patients
     resp_list = client.get(f"{API_V1_PREFIX}/pacientes/")
     assert resp_list.status_code == 200  # OK
-    
+
     # Verify patient appears in list
     pacientes = resp_list.json()
     assert any(p["nome"] == payload["nome"] for p in pacientes)
@@ -1481,7 +1481,7 @@ from app.core.constants import API_V1_PREFIX
 def test_conflito_agendamento(client):
     """
     Test that appointment conflicts are detected and prevented.
-    
+
     Steps:
     1. Create a specialty, doctor, and patient
     2. Create an appointment for a specific time
@@ -1492,7 +1492,7 @@ def test_conflito_agendamento(client):
     especialidade_data = {"nome": "Cardiologia"}
     resp_esp = client.post(f"{API_V1_PREFIX}/especialidades/", json=especialidade_data)
     especialidade_id = resp_esp.json()["id"]
-    
+
     # Create doctor
     medico_data = {
         "nome": "Dr. João Silva",
@@ -1501,12 +1501,12 @@ def test_conflito_agendamento(client):
     }
     resp_med = client.post(f"{API_V1_PREFIX}/medicos/", json=medico_data)
     medico_id = resp_med.json()["id"]
-    
+
     # Create patient
     paciente_data = {"nome": "Maria Santos"}
     resp_pac = client.post(f"{API_V1_PREFIX}/pacientes/", json=paciente_data)
     paciente_id = resp_pac.json()["id"]
-    
+
     # Create first appointment
     agendamento_data = {
         "data_hora": "2025-01-01T10:00:00",
@@ -1515,7 +1515,7 @@ def test_conflito_agendamento(client):
     }
     resp1 = client.post(f"{API_V1_PREFIX}/agendamentos/", json=agendamento_data)
     assert resp1.status_code == 201
-    
+
     # Try to create conflicting appointment
     resp2 = client.post(f"{API_V1_PREFIX}/agendamentos/", json=agendamento_data)
     assert resp2.status_code in [400, 422]  # Bad Request or Unprocessable Entity
