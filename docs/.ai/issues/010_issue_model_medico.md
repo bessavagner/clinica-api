@@ -57,7 +57,7 @@ if TYPE_CHECKING:
 class MedicoBase(SQLModel):
     """
     Base schema for Medico (Doctor).
-    
+
     Contains fields for creating and updating a doctor.
     CRM (Conselho Regional de Medicina) is unique per doctor.
     """
@@ -77,7 +77,7 @@ class MedicoBase(SQLModel):
 class Medico(MedicoBase, table=True):
     """
     Medico (Doctor) database model.
-    
+
     Relationships:
     - especialidade: The specialty this doctor belongs to
     - agendamentos: List of appointments for this doctor
@@ -98,7 +98,7 @@ class Medico(MedicoBase, table=True):
         back_populates="medicos",
         sa_relationship_kwargs={"lazy": "selectin"},
     )
-    
+
     # Relationship: one doctor can have many appointments
     agendamentos: List["Agendamento"] = Relationship(
         back_populates="medico",
@@ -140,4 +140,3 @@ class Medico(MedicoBase, table=True):
 - [SQLModel Relationships](https://sqlmodel.tiangolo.com/tutorial/relationship-attributes/)
 - [SQLModel Foreign Keys](https://sqlmodel.tiangolo.com/tutorial/relationships/)
 - [SQLModel Unique Constraints](https://sqlmodel.tiangolo.com/tutorial/fields/)
-

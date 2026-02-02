@@ -48,7 +48,7 @@ Agent should:
 4. Read relevant auth files (app/core/auth.py, app/models/user.py, etc.)
 5. Analyze for security vulnerabilities
 6. Create docs/.ai/reports/004_report_analysis_auth_security.md
-7. Include: Executive summary, findings (Critical/High/Medium/Low), 
+7. Include: Executive summary, findings (Critical/High/Medium/Low),
    code references, recommendations, evidence
 ```
 

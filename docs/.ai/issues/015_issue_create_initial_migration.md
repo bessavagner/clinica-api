@@ -97,4 +97,3 @@ uv run alembic upgrade head
 - [Alembic Autogenerate](https://alembic.sqlalchemy.org/en/latest/autogenerate.html)
 - [Alembic Upgrade](https://alembic.sqlalchemy.org/en/latest/tutorial.html#create-a-migration-script)
 - [SQLModel with Alembic](https://sqlmodel.tiangolo.com/tutorial/alembic/)
-

@@ -1096,11 +1096,11 @@ async create(userId: string): Promise<Session> {
   const existing = await this.db.sessions.findFirst({
     where: { userId, expiresAt: { gt: new Date() } }
   });
-  
+
   if (existing) {
     return existing; // Return existing session
   }
-  
+
   return await this.db.sessions.create({
     data: { userId, token: generateToken() }
   });
@@ -1213,4 +1213,3 @@ When you receive a request to generate a GitHub issue:
 **Remember**: GitHub issues are for humans. Prioritize clarity, context, and completeness over brevity. Include enough information that someone can pick up the issue and start working on it without asking questions.
 
 </final_instruction>
-

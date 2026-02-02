@@ -121,4 +121,3 @@ source .venv/bin/activate  # Linux/Mac
 - [uv Getting Started Guide](https://docs.astral.sh/uv/getting-started/installation/)
 - [FastAPI Installation](https://fastapi.tiangolo.com/tutorial/)
 - [SQLModel Installation](https://sqlmodel.tiangolo.com/tutorial/)
-

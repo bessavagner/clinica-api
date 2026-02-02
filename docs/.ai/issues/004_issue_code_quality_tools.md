@@ -201,4 +201,3 @@ chmod +x scripts/validate.sh
 - [MyPy Documentation](https://mypy.readthedocs.io/)
 - [Pre-commit Framework](https://pre-commit.com/)
 - [FastAPI Code Style](https://fastapi.tiangolo.com/tutorial/)
-

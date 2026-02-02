@@ -107,4 +107,3 @@ Ensure `.gitignore` includes:
 - [python-dotenv Documentation](https://github.com/theskumar/python-dotenv)
 - [12-Factor App: Config](https://12factor.net/config)
 - [FastAPI Settings](https://fastapi.tiangolo.com/advanced/settings/)
-

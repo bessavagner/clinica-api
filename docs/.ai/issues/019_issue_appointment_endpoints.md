@@ -96,4 +96,3 @@ Create `app/api/v1/agendamentos.py` with:
 - [FastAPI Query Parameters](https://fastapi.tiangolo.com/tutorial/query-params/)
 - [FastAPI Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/)
 - [FastAPI Error Handling](https://fastapi.tiangolo.com/tutorial/handling-errors/)
-
