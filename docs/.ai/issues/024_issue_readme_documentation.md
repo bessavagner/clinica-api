@@ -130,4 +130,3 @@ Once the server is running, visit:
 - [Markdown Guide](https://www.markdownguide.org/)
 - [uv Documentation](https://docs.astral.sh/uv/)
 - [FastAPI Documentation](https://fastapi.tiangolo.com/)
-

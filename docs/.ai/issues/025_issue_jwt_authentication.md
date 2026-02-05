@@ -101,4 +101,3 @@ Create `app/core/dependencies.py` with:
 - [JWT Authentication](https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/)
 - [python-jose Documentation](https://python-jose.readthedocs.io/)
 - [Passlib Documentation](https://passlib.readthedocs.io/)
-

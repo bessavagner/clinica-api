@@ -83,17 +83,17 @@ from app.db.session import get_db
 def engine_test():
     """
     Create a test database engine.
-    
+
     Uses SQLite in-memory database for fast test execution.
     Scope is 'session' so the engine is created once for all tests.
     """
     # Use SQLite in-memory database for testing
     # This is faster than PostgreSQL and doesn't require a running database server
     engine = create_engine("sqlite:///:memory:", echo=False)
-    
+
     # Create all tables from SQLModel metadata
     SQLModel.metadata.create_all(engine)
-    
+
     return engine
 
 
@@ -101,7 +101,7 @@ def engine_test():
 def session(engine_test):
     """
     Create a database session for each test.
-    
+
     Scope is 'function' so each test gets a fresh session.
     The session is automatically rolled back after each test.
     """
@@ -115,7 +115,7 @@ def session(engine_test):
 def client(session):
     """
     Create a FastAPI test client with database session override.
-    
+
     Overrides the get_db dependency to use the test session instead of
     the production database connection.
     """
@@ -128,11 +128,11 @@ def client(session):
 
     # Override the dependency
     app.dependency_overrides[get_db] = override_get_db
-    
+
     # Create test client
     with TestClient(app) as c:
         yield c
-    
+
     # Clean up: remove the override after the test
     app.dependency_overrides.clear()
 ```
@@ -174,4 +174,3 @@ def client(session):
 - [Pytest Documentation](https://docs.pytest.org/)
 - [FastAPI Testing](https://fastapi.tiangolo.com/tutorial/testing/)
 - [Pytest Fixtures](https://docs.pytest.org/en/stable/fixture.html)
-

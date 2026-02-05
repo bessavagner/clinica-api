@@ -51,24 +51,24 @@ from functools import lru_cache
 
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
-    
+
     # Database configuration
     database_url: str
-    
+
     # API configuration
     api_title: str = "Clinic API"
     api_version: str = "0.1.0"
     api_prefix: str = "/api"
     api_v1_prefix: str = "/api/v1"
-    
+
     # Server configuration
     host: str = "0.0.0.0"
     port: int = 8000
     debug: bool = False
-    
+
     # Health check endpoint
     health_check_path: str = "/health"
-    
+
     # Model configuration for Pydantic Settings
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -210,4 +210,3 @@ uv add pydantic-settings
 - [FastAPI Settings](https://fastapi.tiangolo.com/advanced/settings/)
 - [Pydantic Settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/)
 - [FastAPI Project Structure](https://fastapi.tiangolo.com/tutorial/bigger-applications/)
-

@@ -272,4 +272,3 @@ git push origin feat/patient-search-functionality
 ---
 
 _These conventions ensure consistent, readable git history and prevent accidental commits._
-

@@ -111,4 +111,3 @@ Follow the same pattern but add:
 - [FastAPI Query Parameters](https://fastapi.tiangolo.com/tutorial/query-params/)
 - [FastAPI CRUD Operations](https://fastapi.tiangolo.com/tutorial/)
 - [FastAPI Error Handling](https://fastapi.tiangolo.com/tutorial/handling-errors/)
-

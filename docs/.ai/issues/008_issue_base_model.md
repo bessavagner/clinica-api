@@ -51,7 +51,7 @@ from sqlmodel import SQLModel, Field
 class TimestampedModel(SQLModel):
     """
     Base model with timestamp fields.
-    
+
     All models that need timestamps should inherit from this class.
     Provides created_at (automatically set on creation) and updated_at
     (manually updated when record changes).
@@ -99,4 +99,3 @@ class TimestampedModel(SQLModel):
 - [SQLModel Tutorial](https://sqlmodel.tiangolo.com/tutorial/)
 - [SQLModel Fields](https://sqlmodel.tiangolo.com/tutorial/fields/)
 - [SQLModel Relationships](https://sqlmodel.tiangolo.com/tutorial/relationship-attributes/)
-

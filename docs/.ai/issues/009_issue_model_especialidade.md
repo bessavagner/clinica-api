@@ -56,7 +56,7 @@ if TYPE_CHECKING:
 class EspecialidadeBase(SQLModel):
     """
     Base schema for Especialidade (Specialty).
-    
+
     Contains fields that are common to both creation and reading.
     This is a Pydantic model (not a database table) used for validation.
     """
@@ -71,10 +71,10 @@ class EspecialidadeBase(SQLModel):
 class Especialidade(EspecialidadeBase, table=True):
     """
     Especialidade (Specialty) database model.
-    
+
     This is both a SQLModel table model and a Pydantic model.
     When table=True, SQLModel creates a database table for this model.
-    
+
     Relationships:
     - medicos: List of Medico objects that have this specialty
     """
@@ -123,4 +123,3 @@ class Especialidade(EspecialidadeBase, table=True):
 - [SQLModel Relationships](https://sqlmodel.tiangolo.com/tutorial/relationship-attributes/)
 - [SQLModel Fields](https://sqlmodel.tiangolo.com/tutorial/fields/)
 - [SQLModel Indexes](https://sqlmodel.tiangolo.com/tutorial/indexes/)
-
