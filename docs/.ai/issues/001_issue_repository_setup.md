@@ -80,4 +80,3 @@ A fully configured Git repository ready for team collaboration with:
 - [GitHub Gitignore Templates](https://github.com/github/gitignore)
 - [Python Gitignore](https://github.com/github/gitignore/blob/main/Python.gitignore)
 - [GitHub Branch Protection Rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
-

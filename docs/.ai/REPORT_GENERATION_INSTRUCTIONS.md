@@ -1049,4 +1049,3 @@ When you receive a request to generate a report:
 **Remember**: Reports inform decisions. Prioritize clarity, evidence, and actionability over comprehensiveness.
 
 </final_instruction>
-

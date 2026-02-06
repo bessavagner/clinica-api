@@ -64,7 +64,7 @@ router = APIRouter(
 def listar_especialidades(session: Session = Depends(get_db)):
     """
     List all medical specialties.
-    
+
     Returns:
         List of all specialties in the database
     """
@@ -83,25 +83,25 @@ def criar_especialidade(
 ):
     """
     Create a new medical specialty.
-    
+
     Args:
         payload: Specialty data (name)
         session: Database session (injected by FastAPI)
-        
+
     Returns:
         Created specialty with database-generated ID
-        
+
     Raises:
         HTTPException: If specialty with same name already exists
     """
     # Validate payload and create model instance
     espec = Especialidade.model_validate(payload)
-    
+
     # Add to database
     session.add(espec)
     session.commit()
     session.refresh(espec)
-    
+
     return espec
 
 
@@ -109,14 +109,14 @@ def criar_especialidade(
 def obter_especialidade(id: int, session: Session = Depends(get_db)):
     """
     Get a specific specialty by ID.
-    
+
     Args:
         id: Specialty ID
         session: Database session
-        
+
     Returns:
         Specialty data
-        
+
     Raises:
         HTTPException: 404 if specialty not found
     """
@@ -137,15 +137,15 @@ def atualizar_especialidade(
 ):
     """
     Update an existing specialty.
-    
+
     Args:
         id: Specialty ID
         payload: Updated specialty data
         session: Database session
-        
+
     Returns:
         Updated specialty
-        
+
     Raises:
         HTTPException: 404 if specialty not found
     """
@@ -155,15 +155,15 @@ def atualizar_especialidade(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Especialidade não encontrada"
         )
-    
+
     update_data = payload.model_dump(exclude_unset=True)
     for field, value in update_data.items():
         setattr(especialidade, field, value)
-    
+
     session.add(especialidade)
     session.commit()
     session.refresh(especialidade)
-    
+
     return especialidade
 
 
@@ -171,11 +171,11 @@ def atualizar_especialidade(
 def deletar_especialidade(id: int, session: Session = Depends(get_db)):
     """
     Delete a specialty.
-    
+
     Args:
         id: Specialty ID
         session: Database session
-        
+
     Raises:
         HTTPException: 404 if specialty not found
     """
@@ -185,7 +185,7 @@ def deletar_especialidade(id: int, session: Session = Depends(get_db)):
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Especialidade não encontrada"
         )
-    
+
     session.delete(especialidade)
     session.commit()
     return None
@@ -233,4 +233,3 @@ def deletar_especialidade(id: int, session: Session = Depends(get_db)):
 - [FastAPI CRUD Operations](https://fastapi.tiangolo.com/tutorial/)
 - [FastAPI Path Operations](https://fastapi.tiangolo.com/tutorial/path-params/)
 - [FastAPI Response Models](https://fastapi.tiangolo.com/tutorial/response-model/)
-

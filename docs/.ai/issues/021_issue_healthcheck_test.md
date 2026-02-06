@@ -49,7 +49,7 @@ from app.core.constants import HEALTH_CHECK_PATH
 def test_healthcheck(client):
     """
     Test the health check endpoint.
-    
+
     Verifies:
     - Endpoint returns 200 status code
     - Response contains expected status message
@@ -83,4 +83,3 @@ def test_healthcheck(client):
 
 - [Pytest Documentation](https://docs.pytest.org/)
 - [FastAPI Testing](https://fastapi.tiangolo.com/tutorial/testing/)
-

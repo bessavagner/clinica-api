@@ -9,6 +9,7 @@ dependencies = [
     "fastapi>=0.128.0",
     "httpx>=0.28.1",
     "psycopg[binary]>=3.3.2",
+    "pydantic-settings>=2.12.0",
     "pytest>=9.0.2",
     "sqlmodel>=0.0.31",
     "uvicorn[standard]>=0.40.0",
@@ -21,4 +22,42 @@ dev = [
     "pre-commit>=4.5.1",
     "python-dotenv>=1.2.1",
     "ruff>=0.14.14",
+]
+
+[tool.ruff]
+# Enable common rule sets
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = []
+
+# Line length (matches black default)
+line-length = 88
+
+# Exclude common directories
+exclude = [
+    ".git",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "alembic/versions",
+]
+
+[tool.ruff.per-file-ignores]
+# Allow long lines in tests
+"tests/**/*.py" = ["E501"]
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+include = '\.pyi?$'
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+# Exclude alembic versions from type checking
+exclude = [
+    "alembic/versions/.*",
 ]

@@ -76,12 +76,12 @@ from app.db.engine import engine
 def get_session() -> Iterator[Session]:
     """
     Context manager that yields a database session.
-    
+
     Usage:
         with get_session() as session:
             # Use session for database operations
             result = session.exec(select(Model)).all()
-    
+
     The session is automatically closed when exiting the context.
     """
     with Session(engine) as session:
@@ -91,14 +91,14 @@ def get_session() -> Iterator[Session]:
 def get_db() -> Iterator[Session]:
     """
     FastAPI dependency function for database sessions.
-    
+
     This function can be used as a dependency in FastAPI route handlers:
-    
+
     @router.get("/items")
     def get_items(session: Session = Depends(get_db)):
         # Use session for database operations
         return session.exec(select(Item)).all()
-    
+
     FastAPI will automatically manage the session lifecycle.
     """
     with get_session() as session:
@@ -137,4 +137,3 @@ def get_db() -> Iterator[Session]:
 - [FastAPI SQL Databases](https://fastapi.tiangolo.com/tutorial/sql-databases/)
 - [SQLModel Engine](https://sqlmodel.tiangolo.com/tutorial/connect/)
 - [SQLAlchemy Engine Configuration](https://docs.sqlalchemy.org/en/20/core/engines.html)
-
